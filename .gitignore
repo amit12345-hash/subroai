@@ -1,0 +1,32 @@
+# Maven build output
+/target/
+
+# IntelliJ IDEA
+*.iml
+/.idea/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+
+# IDE and editor swap files
+*~
+*.swp
+*.swo
+
+# Maven wrapper files
+mvnw.cmd
+
+# Generated sources
+/generated-sources/
+/generated-test-sources/
