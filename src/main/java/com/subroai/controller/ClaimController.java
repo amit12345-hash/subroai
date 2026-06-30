@@ -4,6 +4,7 @@ import com.subroai.model.Claim;
 import com.subroai.repository.ClaimRepository;
 import com.subroai.service.SubrogationScoringService;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,6 +34,7 @@ public class ClaimController {
     }
 
     @PostMapping("/claims")
+    @Transactional
     public String createClaim(@ModelAttribute Claim claim) {
         claim.setStatus("NEW");
         if (claim.getClaimNumber() == null || claim.getClaimNumber().isBlank()) {
@@ -44,7 +46,7 @@ public class ClaimController {
 
     private String generateClaimNumber() {
         long count = claimRepository.count() + 1;
-        return String.format("CLM-%04d", count);
+        return String.format("CLM-%d", 1000 + count);
     }
 
     @GetMapping("/claims/{id}")
