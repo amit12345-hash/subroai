@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Claim Assessment</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; background: #f4f7fb; color: #18324f; }
+        .card { border: 1px solid #dce5f0; padding: 1.2rem; max-width: 700px; border-radius: 14px; background: white; box-shadow: 0 8px 24px rgba(24,50,79,0.08); }
+        .badge { display: inline-block; padding: 0.35rem 0.7rem; border-radius: 999px; font-weight: bold; background: #eaf2ff; color: #2f6fed; }
+        .muted { color: #61718a; }
+        a { color: #2f6fed; text-decoration: none; }
+    </style>
+</head>
+<body>
+<h1>Subrogation Assessment</h1>
+<div class="card">
+    <p><strong>Claim Number:</strong> <span th:text="${claim.claimNumber}"></span></p>
+    <p><strong>Claimant Name:</strong> <span th:text="${claim.claimantName}"></span></p>
+    <p><strong>Loss Date:</strong> <span th:text="${claim.lossDate}"></span></p>
+    <p><strong>Loss Description:</strong> <span th:text="${claim.lossDescription}"></span></p>
+    <p><strong>Liability Indicator:</strong> <span th:text="${claim.liabilityIndicator}"></span></p>
+    <p><strong>Severity:</strong> <span th:text="${claim.severityLevel}"></span></p>
+    <p><strong>Third Party Involved:</strong> <span th:text="${claim.thirdPartyInvolved ? 'Yes' : 'No'}"></span></p>
+    <p th:if="${claim.thirdPartyInvolved}"><strong>Third Party Name:</strong> <span th:text="${claim.thirdPartyName}"></span></p>
+    <p th:if="${claim.thirdPartyInvolved}"><strong>Policy / Reference:</strong> <span th:text="${claim.thirdPartyPolicyNumber}"></span></p>
+    <p th:if="${claim.thirdPartyInvolved}"><strong>Contact Details:</strong> <span th:text="${claim.thirdPartyContact}"></span></p>
+    <p><strong>Estimated Loss:</strong> ₹<span th:text="${claim.estimatedLossAmount}"></span></p>
+    <p><strong>Status:</strong> <span th:text="${claim.status}"></span></p>
+    <p><span class="badge">Score: <span th:text="${assessment.score()}"></span></span></p>
+    <p><strong>Priority:</strong> <span th:text="${assessment.priorityLabel()}"></span></p>
+    <p><strong>Recommended Action:</strong> <span th:text="${assessment.recommendedAction()}"></span></p>
+    <p class="muted"><strong>SubroAI explanation:</strong> <span th:text="${assessment.summary()}"></span></p>
+    <p class="muted"><strong>Evidence:</strong> <span th:text="${assessment.reasoning()}"></span></p>
+</div>
+<p><a href="/">Back to dashboard</a></p>
+</body>
+</html>

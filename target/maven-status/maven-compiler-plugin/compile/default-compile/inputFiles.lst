@@ -1,0 +1,6 @@
+/workspaces/subroai/src/main/java/com/subroai/SubroAiApplication.java
+/workspaces/subroai/src/main/java/com/subroai/config/DataLoader.java
+/workspaces/subroai/src/main/java/com/subroai/controller/ClaimController.java
+/workspaces/subroai/src/main/java/com/subroai/model/Claim.java
+/workspaces/subroai/src/main/java/com/subroai/repository/ClaimRepository.java
+/workspaces/subroai/src/main/java/com/subroai/service/SubrogationScoringService.java

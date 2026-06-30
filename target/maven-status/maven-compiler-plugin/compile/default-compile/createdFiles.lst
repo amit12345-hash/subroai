@@ -1,0 +1,7 @@
+com/subroai/controller/ClaimController.class
+com/subroai/SubroAiApplication.class
+com/subroai/repository/ClaimRepository.class
+com/subroai/config/DataLoader.class
+com/subroai/model/Claim.class
+com/subroai/service/SubrogationScoringService$Assessment.class
+com/subroai/service/SubrogationScoringService.class
